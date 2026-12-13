@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-source_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+source_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 build_dir=${BUILD_DIR:-"$source_dir/build-rpm"}
 jobs=${JOBS:-4}
 archive_dir=${DEPS_DIR:-"$build_dir/deps"}
 
 if [[ ${1:-} == --help ]]; then
     cat <<'EOF'
-Usage: packaging/rpm/build-from-source.sh [extra CMake configure arguments]
+Usage: ./build-from-source.sh [extra CMake configure arguments]
 
 Environment:
   BUILD_DIR    Out-of-source build directory (default: build-rpm).
